@@ -83,6 +83,29 @@ const List<String> _squatLadder = [
   'pistol-squat',
 ];
 
+const List<String> _lsitLadder = ['hollow-body-hold', 'uWpxD4v', 'parallel-bar-support-hold', 'l-sit-hold', 'rNGclsi'];
+
+const List<String> _handstandLadder = ['pike-push-up', 'wall-walk', 'wall-handstand-hold', 'freestanding-handstand'];
+
+const List<String> _frontLeverLadder = [
+  'tuck-front-lever',
+  'adv-tuck-front-lever',
+  'one-leg-front-lever',
+  'straddle-front-lever',
+  'full-front-lever',
+];
+
+const List<String> _plancheLadder = [
+  'planche-lean',
+  'frog-stand',
+  'tuck-planche',
+  'adv-tuck-planche',
+  'straddle-planche',
+  'full-planche',
+];
+
+const List<String> _muscleUpLadder = ['high-pull-up', 'band-muscle-up', 'bar-muscle-up'];
+
 const List<ProgramTemplate> kProgramTemplates = [
   ProgramTemplate('fullbody', 'Full Body', [
     ProgramDay('Full Body', [
@@ -335,6 +358,113 @@ const List<ProgramTemplate> kProgramTemplates = [
       ('Lunge', 3),
       ('Hanging Leg Raise', 3),
     ], weekday: 5),
+  ]),
+  ProgramTemplate('calis-skills', 'Press Handstand and L-sit · 5 Days', [
+    ProgramDay(
+      'Skills 1 · Handstand',
+      [],
+      weekday: 1,
+      details: [
+        ProgramExercise('Wrist Prep', 2, sec: 60, rest: 30, note: 'Every direction, build load slowly'),
+        ProgramExercise('Wall Handstand Hold', 5, sec: 30, rest: 120, note: 'Chest to wall, push tall'),
+        ProgramExercise('Pike Push-up', 4, reps: 6, repsMax: 10, rest: 120, note: 'Head ahead of hands'),
+        ProgramExercise('Hollow Body Hold', 4, sec: 30, rest: 60, note: 'Lower back flat'),
+        ProgramExercise('L-Sit Hold', 5, sec: 15, rest: 90, note: 'Bend knees if form breaks'),
+      ],
+      ladders: [_handstandLadder, _lsitLadder],
+    ),
+    ProgramDay(
+      'Skills 2 · Pull and Core',
+      [],
+      weekday: 2,
+      details: [
+        ProgramExercise('Scapular Pull-up', 3, reps: 8, rest: 60, note: 'Straight arms'),
+        ProgramExercise('Pull-up', 4, reps: 4, repsMax: 8, rest: 120, note: 'Full range'),
+        ProgramExercise('Incline Row', 3, reps: 8, repsMax: 12, rest: 90, note: 'Squeeze at the top'),
+        ProgramExercise('Hanging Leg Raise', 4, reps: 6, repsMax: 10, rest: 90, note: 'Press compression: lift with control'),
+        ProgramExercise('Dead Hang', 3, sec: 30, rest: 60, note: 'Relaxed breathing'),
+      ],
+    ),
+    ProgramDay(
+      'Skills 3 · Press',
+      [],
+      weekday: 3,
+      details: [
+        ProgramExercise('Wrist Prep', 2, sec: 60, rest: 30, note: 'Every direction, build load slowly'),
+        ProgramExercise('Wall Walk', 4, reps: 3, repsMax: 5, rest: 120, note: 'Slow down and up'),
+        ProgramExercise('Frog Stand', 5, sec: 20, rest: 90, note: 'Shift shoulders forward, a base for the press'),
+        ProgramExercise('Planche Lean', 4, sec: 20, rest: 90, note: 'Locked elbows, lean builds press strength'),
+        ProgramExercise('L-Sit Hold', 5, sec: 15, rest: 90, note: 'Push shoulders down'),
+      ],
+      ladders: [_lsitLadder],
+    ),
+    ProgramDay(
+      'Skills 4 · Legs and Mobility',
+      [],
+      weekday: 5,
+      details: [
+        ProgramExercise('Bulgarian Split Squat', 3, reps: 8, repsMax: 12, rest: 90, note: 'Each leg'),
+        ProgramExercise('Cossack Squat', 3, reps: 6, repsMax: 10, rest: 90, note: 'Go deep, opens the straddle'),
+        ProgramExercise('Pistol Squat', 3, reps: 3, repsMax: 6, rest: 120, note: 'Use support as needed, each leg'),
+        ProgramExercise('Hollow Rock', 3, reps: 15, rest: 60, note: 'Small steady rocks'),
+      ],
+    ),
+    ProgramDay(
+      'Skills 5 · Balance and Push',
+      [],
+      weekday: 6,
+      details: [
+        ProgramExercise('Wrist Prep', 2, sec: 60, rest: 30, note: 'Every direction, build load slowly'),
+        ProgramExercise('Freestanding Handstand Hold', 8, sec: 15, rest: 60, note: 'Short quality attempts'),
+        ProgramExercise('Wall Handstand Push-up', 4, reps: 3, repsMax: 8, rest: 150, note: 'Stop one rep short of failure'),
+        ProgramExercise('Triceps Dip', 3, reps: 6, repsMax: 10, rest: 120, note: 'Lock out on top'),
+        ProgramExercise('Parallel Bar Support Hold', 3, sec: 30, rest: 60, note: 'Shoulders down'),
+      ],
+      ladders: [_handstandLadder],
+    ),
+  ]),
+  ProgramTemplate('calis-lever', 'Front Lever Progression', [
+    ProgramDay(
+      'Front Lever',
+      [],
+      weekday: 2,
+      details: [
+        ProgramExercise('Scapular Pull-up', 3, reps: 8, rest: 60, note: 'Straight arms'),
+        ProgramExercise('Tuck Front Lever', 5, sec: 10, rest: 150, note: 'Move up a step at 3 x 15 s clean'),
+        ProgramExercise('Pull-up', 4, reps: 5, repsMax: 8, rest: 120, note: 'Controlled'),
+        ProgramExercise('Hollow Body Hold', 3, sec: 30, rest: 60, note: 'Ribs down'),
+      ],
+      ladders: [_frontLeverLadder],
+    ),
+  ]),
+  ProgramTemplate('calis-planche', 'Planche Progression', [
+    ProgramDay(
+      'Planche',
+      [],
+      weekday: 4,
+      details: [
+        ProgramExercise('Wrist Prep', 2, sec: 60, rest: 30, note: 'Every direction, build load slowly'),
+        ProgramExercise('Planche Lean', 5, sec: 20, rest: 120, note: 'Protract, elbows locked'),
+        ProgramExercise('Frog Stand', 4, sec: 20, rest: 90, note: 'Gaze forward'),
+        ProgramExercise('Pseudo Planche Push-up', 4, reps: 5, repsMax: 8, rest: 120, note: 'Lean stays constant'),
+        ProgramExercise('Hollow Body Hold', 3, sec: 30, rest: 60, note: 'Squeeze glutes'),
+      ],
+      ladders: [_plancheLadder],
+    ),
+  ]),
+  ProgramTemplate('calis-muscleup', 'Muscle-up Progression', [
+    ProgramDay(
+      'Muscle-up',
+      [],
+      weekday: 6,
+      details: [
+        ProgramExercise('Explosive High Pull-up', 5, reps: 3, repsMax: 5, rest: 180, note: 'Pull to the lower chest'),
+        ProgramExercise('Pull-up', 3, reps: 6, repsMax: 10, rest: 120, note: 'Add reps before difficulty'),
+        ProgramExercise('Triceps Dip', 4, reps: 6, repsMax: 10, rest: 120, note: 'Deep and controlled'),
+        ProgramExercise('Band-Assisted Muscle-up', 4, reps: 2, repsMax: 4, rest: 180, note: 'Smooth transition, lighter band over time'),
+      ],
+      ladders: [_muscleUpLadder],
+    ),
   ]),
   ProgramTemplate('calis-push', 'One-Arm Push-up Progression', [
     ProgramDay(

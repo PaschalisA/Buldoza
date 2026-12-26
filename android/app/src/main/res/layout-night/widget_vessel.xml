@@ -33,7 +33,7 @@
         android:adjustViewBounds="true"
         android:scaleType="fitCenter"
         android:visibility="gone"
-        android:contentDescription="GymMane" />
+        android:contentDescription="Buldoza" />
 
     <ImageView
         android:id="@+id/widget_image_night"
@@ -42,7 +42,7 @@
         android:adjustViewBounds="true"
         android:scaleType="fitCenter"
         android:visibility="visible"
-        android:contentDescription="GymMane" />
+        android:contentDescription="Buldoza" />
 
     <LinearLayout
         android:layout_width="match_parent"

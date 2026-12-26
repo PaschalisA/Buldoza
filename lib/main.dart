@@ -93,7 +93,7 @@ void _sessionSideEffects() {
   final live = fit.trackingWorkout;
   ScreenAwake.keepOn(fit.screenStaysOn);
   if (_onWatch) {
-    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'GymMane') : null);
+    ScreenAwake.ongoing(live ? (fit.session!.name ?? 'Buldoza') : null);
     _syncHeart();
   } else {
     _syncStrap();

@@ -14,6 +14,7 @@ import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/charts.dart';
+import '../widgets/coach_card.dart';
 import '../widgets/day_off_sheet.dart';
 import '../widgets/entrance.dart';
 import '../widgets/exercise_media.dart';
@@ -61,6 +62,10 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 14),
               _away(_photoNudge(gc)),
             ],
+            if (CoachCard.due) ...[
+              const CoachCard(),
+              const SizedBox(height: 14),
+            ],
             ..._homeBlocks(context, gc, routines, recommended),
           ]),
       ),
@@ -87,6 +92,7 @@ class HomeScreen extends StatelessWidget {
       wraps.add(wrap);
     }
     if (hero) add(_cap(_hero(context, gc), 9, radius: 26, from: 0.5, depth: 0.9), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
+    if (CoachCard.due) add(const CoachCard(), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     if (fit.photoDue) add(_photoNudge(gc), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final ids = fixed
         ? [

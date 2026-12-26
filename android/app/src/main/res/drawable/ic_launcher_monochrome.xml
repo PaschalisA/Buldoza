@@ -3,9 +3,8 @@
     android:height="108dp"
     android:viewportWidth="1536"
     android:viewportHeight="1536">
-  <group android:translateX="256" android:translateY="256" android:pivotX="512" android:pivotY="512" android:scaleX="0.82" android:scaleY="0.82">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M622,236m-58,0a58,58 0,1 1,116 0a58,58 0,1 1,-116 0"/>
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="70" android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M588,348L508,548M576,366L656,440L742,386M568,368L452,412L414,512M508,548L644,604L612,776M508,548L440,670L300,744"/>
+  <group android:scaleX="1.5" android:scaleY="1.5">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M300,190H520C600,190 650,250 650,325C650,370 640,400 620,420C670,440 700,490 700,555C700,640 640,700 555,700H300ZM440,300V385H545V300ZM440,500V600H580V500Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M215,750H770L830,850H215Z"/>
   </group>
 </vector>

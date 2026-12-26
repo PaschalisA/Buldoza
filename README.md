@@ -1,3 +1,13 @@
+# Buldoza
+
+Based on GymMane by InlitX. Modified in December 2026: new name, colours and icon, extra
+calisthenics programmes and ladders, and a coach check-in. Code is GPL-3.0 with the additional
+term in ADDITIONAL_TERMS.md; see CREDITS.md for artwork licences.
+
+The original README follows.
+
+---
+
 <div align="center">
 
 <img src="docs/screenshots/banner-en.png" alt="GymMane — Lift. Log it. Grow." width="860" />

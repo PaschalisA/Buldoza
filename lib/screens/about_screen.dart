@@ -13,6 +13,7 @@ import '../widgets/ui_kit.dart';
 
 const kAppVersion = '2.9.0';
 const _kAuthor = 'InlitX';
+const _kAttribution = 'Based on GymMane by InlitX';
 const _kAuthorUrl = 'https://github.com/InlitX';
 const _kRepoUrl = 'https://github.com/InlitX/GymMane';
 const _kKofiUrl = 'https://ko-fi.com/inlitx';
@@ -81,6 +82,10 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 10),
         _promise(gc, PhosphorIconsRegular.chartLineUp, t.mathInside, t.mathInsideWhy),
         const SizedBox(height: 26),
+        Text(_kAttribution,
+            textAlign: TextAlign.center,
+            style: AppTheme.f(13, weight: FontWeight.w800, color: gc.text)),
+        const SizedBox(height: 22),
         _sectionLabel(gc, t.aboutContact),
         const SizedBox(height: 10),
         _link(gc, PhosphorIconsRegular.heart, t.madeWithLoveBy, _kAuthor, _kAuthorUrl),
@@ -149,7 +154,7 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('GymMane',
+                Text('Buldoza',
                     style: AppTheme.f(33, weight: FontWeight.w800, color: gc.text, letterSpacing: -0.5)),
                 const SizedBox(height: 10),
                 Container(

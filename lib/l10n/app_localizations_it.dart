@@ -1418,7 +1418,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importHint =>
-      'Scegli un backup .zip (o il vecchio .json) esportato da GymMane. Sostituirà i dati attuali, media inclusi.';
+      'Scegli un backup .zip (o il vecchio .json) esportato da Buldoza. Sostituirà i dati attuali, media inclusi.';
 
   @override
   String get import => 'Importa';
@@ -1470,7 +1470,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'Su GymMane';
+  String get aboutGymmane => 'Su Buldoza';
 
   @override
   String get yourProfile => 'IL TUO PROFILO';
@@ -2027,7 +2027,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get hrStrapForgetTitle => 'Forget this monitor?';
 
   @override
-  String get hrStrapForgetBody => 'GymMane will stop reading its heart rate during workouts.';
+  String get hrStrapForgetBody => 'Buldoza will stop reading its heart rate during workouts.';
 
   @override
   String get hrStrapForget => 'Forget';
@@ -2286,7 +2286,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell\'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.';
+      'Buldoza non parla con nessuna IA. Sei tu che esporti la tua lista di esercizi, la incolli nell\'assistente che già usi e riporti dentro la sua risposta. Dal telefono non esce niente da solo.';
 
   @override
   String aiMissing(int n) {
@@ -2316,7 +2316,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get awardFirstStepName => 'Primo passo';
 
   @override
-  String get awardFirstStepLine => 'Benvenuto in GymMane. Questa te la regala la casa.';
+  String get awardFirstStepLine => 'Benvenuto in Buldoza. Questa te la regala la casa.';
 
   @override
   String get awardFirstWorkoutName => 'Primo allenamento';
@@ -3071,7 +3071,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: apri il file con GymMane per aggiungerlo.';
+    return '$name: apri il file con Buldoza per aggiungerlo.';
   }
 
   @override
@@ -3079,7 +3079,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importPasteHint =>
-      'Incolla qui una routine: una condivisa da GymMane, la risposta di un\'IA, JSON o CSV.';
+      'Incolla qui una routine: una condivisa da Buldoza, la risposta di un\'IA, JSON o CSV.';
 
   @override
   String get pasteAction => 'Incolla';
@@ -3112,11 +3112,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get nothingToImport => 'Qui non c\'è niente che GymMane possa importare';
+  String get nothingToImport => 'Qui non c\'è niente che Buldoza possa importare';
 
   @override
   String get aiStepCopy =>
-      'Copia la richiesta. Contiene la tua lista di esercizi e il formato che GymMane legge.';
+      'Copia la richiesta. Contiene la tua lista di esercizi e il formato che Buldoza legge.';
 
   @override
   String get aiStepAsk =>
@@ -3281,7 +3281,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Mandala al partner, a un amico o alla famiglia. Riceveranno un piccolo file che si apre con GymMane e la aggiunge con un tocco, con serie e pesi.';
+      'Mandala al partner, a un amico o alla famiglia. Riceveranno un piccolo file che si apre con Buldoza e la aggiunge con un tocco, con serie e pesi.';
 
   @override
   String get removedFromRoutine => 'Tolto dalla scheda';
@@ -3434,7 +3434,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Legge solo il numero di passi. Non legge nient’altro e non scrive mai in Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'I tuoi passi restano sul telefono. GymMane non si connette mai a internet.';
+  String get stepsInfoLocal => 'I tuoi passi restano sul telefono. Buldoza non si connette mai a internet.';
 
   @override
   String get stepsInfoOff => 'Puoi disattivarlo quando vuoi, nelle Impostazioni o in Health Connect.';
@@ -3799,7 +3799,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appIcon => 'Icona dell\'app';
 
   @override
-  String get appIconHint => 'Come appare GymMane nella schermata Home';
+  String get appIconHint => 'Come appare Buldoza nella schermata Home';
 
   @override
   String get appIconColors => 'Colori';
@@ -5040,7 +5040,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Un modo semplice per segnare pasti, acqua, proteine e integratori accanto ai tuoi allenamenti. GymMane è prima di tutto un’app da palestra: la nutrizione c’è per avere tutto in un unico posto, non per sostituire un’app di diete.';
+      'Un modo semplice per segnare pasti, acqua, proteine e integratori accanto ai tuoi allenamenti. Buldoza è prima di tutto un’app da palestra: la nutrizione c’è per avere tutto in un unico posto, non per sostituire un’app di diete.';
 
   @override
   String get nutritionAboutScanTitle => 'Niente scanner, mai';
@@ -5054,7 +5054,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'L’app include più di 500 alimenti con foto. Puoi aggiungere i tuoi, cambiarne le foto e modificarne i valori. Tutto resta sul tuo telefono, come il resto di GymMane.';
+      'L’app include più di 500 alimenti con foto. Puoi aggiungere i tuoi, cambiarne le foto e modificarne i valori. Tutto resta sul tuo telefono, come il resto di Buldoza.';
 
   @override
   String get nutritionAboutBetaTitle => 'Ancora in beta';
@@ -5151,7 +5151,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Segnalo in GymMane quando l\'hai preso.';
+  String get notifSuppTap => 'Segnalo in Buldoza quando l\'hai preso.';
 
   @override
   String get suppNoneToday => 'Niente da prendere oggi.';
@@ -6057,7 +6057,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Ordina i passi dal più facile al più difficile. Quando fai 3 serie da 8 per due sessioni di fila (5 nei lenti), GymMane ti propone il successivo.';
+      'Ordina i passi dal più facile al più difficile. Quando fai 3 serie da 8 per due sessioni di fila (5 nei lenti), Buldoza ti propone il successivo.';
 
   @override
   String get ladderBuiltIn =>
@@ -7075,13 +7075,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'GymMane è gratis e lo sarà sempre, senza pubblicità e niente di nascosto.\n\nSe ti aiuta ad allenarti, offrirmi un caffè mi rallegra la giornata ☕\nE se non puoi, nessun problema: anche una stella su GitHub ⭐';
+      'Buldoza è gratis e lo sarà sempre, senza pubblicità e niente di nascosto.\n\nSe ti aiuta ad allenarti, offrirmi un caffè mi rallegra la giornata ☕\nE se non puoi, nessun problema: anche una stella su GitHub ⭐';
 
   @override
   String get perfSetting => 'Prestazioni';
 
   @override
-  String get perfSheetHint => 'Quanto del tuo telefono usa GymMane. Puoi cambiare ogni parte qui sotto.';
+  String get perfSheetHint => 'Quanto del tuo telefono usa Buldoza. Puoi cambiare ogni parte qui sotto.';
 
   @override
   String get perfLite => 'Risparmio';
@@ -7656,7 +7656,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Quando inizi un allenamento, GymMane compila il passo successivo per ogni esercizio. Con Aggiungi ripetizioni aggiungi una ripetizione per serie fino a 12, poi il peso sale e riparti da 8. Puoi comunque regolare ogni esercizio nella sua pagina.';
+      'Quando inizi un allenamento, Buldoza compila il passo successivo per ogni esercizio. Con Aggiungi ripetizioni aggiungi una ripetizione per serie fino a 12, poi il peso sale e riparti da 8. Puoi comunque regolare ogni esercizio nella sua pagina.';
 
   @override
   String get noteFolders => 'Cartelle';
@@ -8154,7 +8154,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per i telefoni in cui le lettere si vedono rotte. La sfocatura resta, qualche effetto diventa più semplice';
 
   @override
-  String get gfxRestartTitle => 'Riavviare GymMane?';
+  String get gfxRestartTitle => 'Riavviare Buldoza?';
 
   @override
   String get gfxRestartBody =>
@@ -8250,7 +8250,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wearSyncNow => 'Sincronizza ora';
 
   @override
-  String get wearSyncHow => 'Sul telefono attiva Impostazioni › Orologio Wear OS e apri GymMane su entrambi.';
+  String get wearSyncHow => 'Sul telefono attiva Impostazioni › Orologio Wear OS e apri Buldoza su entrambi.';
 
   @override
   String get routinesOrder => 'Riordina le routine';
@@ -8645,13 +8645,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get watchSubtitle => 'Le tue routine al polso, i tuoi allenamenti di nuovo sul telefono';
 
   @override
-  String get watchPoint1 => 'Installa GymMane sull’orologio';
+  String get watchPoint1 => 'Installa Buldoza sull’orologio';
 
   @override
   String get watchPoint1Body => 'È la stessa app del telefono. Tocca per vedere la guida all’installazione.';
 
   @override
-  String get watchPoint2 => 'Apri GymMane su entrambi';
+  String get watchPoint2 => 'Apri Buldoza su entrambi';
 
   @override
   String get watchPoint2Body =>
@@ -8680,13 +8680,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get watchSearching => 'Cerco l’orologio…';
 
   @override
-  String get watchSearchingHint => 'Apri GymMane sull’orologio se non è già aperta.';
+  String get watchSearchingHint => 'Apri Buldoza sull’orologio se non è già aperta.';
 
   @override
   String get watchBluetoothOff => 'Il Bluetooth è spento.';
 
   @override
-  String get watchNotFound => 'Orologio non trovato. Apri GymMane sull’orologio e riprova.';
+  String get watchNotFound => 'Orologio non trovato. Apri Buldoza sull’orologio e riprova.';
 
   @override
   String get watchNever => 'Non ancora sincronizzato.';
@@ -8762,7 +8762,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get qsManual =>
-      'Abbassa le impostazioni rapide, tocca la matita e trascina il riquadro di GymMane tra i tuoi.';
+      'Abbassa le impostazioni rapide, tocca la matita e trascina il riquadro di Buldoza tra i tuoi.';
 
   @override
   String get qsPassUse => 'Apri dalle impostazioni rapide';
@@ -9521,7 +9521,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scannerTitle => 'GymMane Scanner';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scannerKicker => 'Community app · not part of Buldoza';
 
   @override
   String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
@@ -9613,7 +9613,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get aiSetting => 'Features with AI';
 
   @override
-  String get importPasteHintNoAi => 'Paste a routine here: one shared from GymMane, JSON or CSV.';
+  String get importPasteHintNoAi => 'Paste a routine here: one shared from Buldoza, JSON or CSV.';
 
   @override
   String get momentAddNote => 'Add a note';
