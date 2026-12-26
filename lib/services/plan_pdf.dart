@@ -646,7 +646,7 @@ String _xmp(String title, String subject, String keywords, String lang, DateTime
 <xmp:CreatorTool>$_app</xmp:CreatorTool>
 <xmp:CreateDate>${_isoDate(now)}</xmp:CreateDate>
 <xmp:ModifyDate>${_isoDate(now)}</xmp:ModifyDate>
-<pdf:Producer>$_app by $_author</pdf:Producer>
+<pdf:Producer>$_app, based on GymMane by $_author</pdf:Producer>
 <pdf:Keywords>${_xml(keywords)}</pdf:Keywords>
 </rdf:Description>
 </rdf:RDF>
@@ -695,7 +695,7 @@ Uint8List _writePdf(List<(int, int, Uint8List)> pages, String title, DateTime no
   obj(2, '<< /Type /Pages /Kids [$kids] /Count $n >>');
   obj(3,
       '<< /Title ${utf16(title)} /Author ${utf16(_author)} /Subject ${utf16(subject)} /Keywords ${utf16(keywords)} '
-      '/Creator ${utf16('$_app · $_site')} /Producer ${utf16('$_app by $_author')} /CreationDate ($date) /ModDate ($date) >>');
+      '/Creator ${utf16('$_app · $_site')} /Producer ${utf16('$_app, based on GymMane by $_author')} /CreationDate ($date) /ModDate ($date) >>');
   obj(4, '<< /Type /Metadata /Subtype /XML /Length ${xmp.length} >>', xmp);
   for (var i = 0; i < n; i++) {
     final (pw, ph, data) = pages[i];
