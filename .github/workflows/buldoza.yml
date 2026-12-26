@@ -27,8 +27,27 @@ jobs:
       - name: Test
         continue-on-error: true
         run: flutter test
+      - name: Set up signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Signing secrets are missing. Add KEYSTORE_BASE64 and KEYSTORE_PASSWORD."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/app/buldoza-signing.jks
+          printf 'storeFile=buldoza-signing.jks\nstorePassword=%s\nkeyPassword=%s\nkeyAlias=buldoza\n' \
+            "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > android/key.properties
       - name: Build APK
-        run: flutter build apk --release --target-platform android-arm64 --split-per-abi
+        run: flutter build apk --release --target-platform android-arm64 --split-per-abi --build-number=$((100 + GITHUB_RUN_NUMBER))
+      - name: Show signing certificate
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/app/buldoza-signing.jks android/key.properties
       - name: Name APK
         run: cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk Buldoza.apk
       - name: Publish release
