@@ -2112,9 +2112,6 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   late FoodCat? _cat = _base?.cat;
   late String _group = widget.food?.group ?? '';
   bool _per100 = false;
-  /// The barcode just scanned, and the saved food it belongs to.
-  String _code = '';
-  FoodItem? _matched;
   late final _p = TextEditingController(text: _seed(_base?.macros.protein ?? 0));
   late final _c = TextEditingController(text: _seed(_base?.macros.carbs ?? 0));
   late final _f = TextEditingController(text: _seed(_base?.macros.fat ?? 0));
@@ -2126,7 +2123,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
 
   @override
   bool _owned(String? photo) =>
-      photo != null && photo.isNotEmpty && !isAssetPhoto(photo) && photo != widget.food?.photo && photo != _matched?.photo;
+      photo != null && photo.isNotEmpty && !isAssetPhoto(photo) && photo != widget.food?.photo;
 
   @override
   void initState() {
@@ -2164,19 +2161,18 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         iron: _fe,
         potassium: _ka);
     final saved = fit.saveFood(
-      id: widget.food?.id ?? _matched?.id,
+      id: widget.food?.id,
       name: name,
       photo: _photo,
       serving: _serving.text,
       grams: grams,
       liquid: _liquid,
-      cookedYield: (_matched ?? _base)?.cookedYield ?? 0,
+      cookedYield: _base?.cookedYield ?? 0,
       macros: _withSource(_keepDetail(_per100 ? typed * (grams / 100) : typed)),
       cat: _cat,
       water: _water,
       group: _group,
     );
-    if (_code.isNotEmpty) fit.rememberBarcode(_code, saved.id);
     fit.setShakeTag(saved.id, _shake);
     if (widget.asShake) fit.setShakeFood(saved.id);
     _dropDrafts(keep: _photo);
@@ -2203,51 +2199,24 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       code = await askBarcodeNumber(context) ?? '';
       if (code.isEmpty || !mounted) return;
     }
-    _code = code;
-    final known = fit.foodForBarcode(code);
-    if (known == null) {
-      showNotchToast(context, kScanNew,
-          subtitle: kScanNewHint, icon: PhosphorIconsRegular.barcode, accent: context.gc.ember);
+    AiFoodPick? pick;
+    try {
+      pick = await lookUpBarcode(code);
+    } catch (_) {
+      if (mounted) {
+        showNotchToast(context, kScanOffline, subtitle: code, icon: PhosphorIconsRegular.barcode, accent: context.gc.ember);
+      }
       return;
     }
-    if (known.id != widget.food?.id) setState(() => _fill(known));
-    showNotchToast(context, kScanKnown,
-        subtitle: known.name, icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
-  }
-
-  void _fill(FoodItem food) {
-    if (widget.food == null) {
-      _matched = food;
-      _shake = widget.asShake || fit.isShakeFood(food.id);
-      _group = food.group;
+    if (!mounted) return;
+    if (pick == null) {
+      showNotchToast(context, kScanNotFound, subtitle: code, icon: PhosphorIconsRegular.barcode, accent: context.gc.ember);
+      return;
     }
-    _water = food.water;
-    _cat = food.cat;
-    _animalShare = _shareOf(food.macros);
-    if (_photo.isEmpty) _photo = food.photo;
-    final m = food.macros;
-    _take(AiFoodPick(
-      AiFood(
-        name: food.name,
-        grams: food.grams,
-        kcal: m.kcal.toDouble(),
-        protein: m.protein,
-        carbs: m.carbs,
-        fat: m.fat,
-        fiber: m.fiber,
-        sugar: m.sugar,
-        sodium: m.sodium,
-        chol: m.chol,
-        sat: m.sat,
-        trans: m.trans,
-        mono: m.mono,
-        poly: m.poly,
-        iron: m.iron,
-        potassium: m.potassium,
-      ),
-      serving: food.serving,
-      liquid: food.liquid,
-    ));
+    final found = pick;
+    setState(() => _take(found));
+    showNotchToast(context, t.foodAiFilled,
+        subtitle: kScanSource, icon: PhosphorIconsFill.checkCircle, accent: context.gc.sage);
   }
 
   Future<void> _fromAi() async {
@@ -2386,7 +2355,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   }
 
   Macros _keepDetail(Macros m) {
-    final old = (_matched ?? _base)?.macros;
+    final old = _base?.macros;
     if (old == null || old.protein <= 0) return m;
     final k = m.protein / old.protein;
     return Macros(

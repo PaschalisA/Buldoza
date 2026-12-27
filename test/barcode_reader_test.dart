@@ -1,12 +1,9 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:barcode/barcode.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/services/barcode_reader.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:gymmane/services/food_scan.dart';
 
 /// Draws a barcode on a grey-to-white picture, optionally turned or blurred.
 (int, int, Uint8List) _picture(Barcode type, String data,
@@ -70,17 +67,20 @@ void main() {
     expect(validBarcode('abc'), isFalse);
   });
 
-  test('a remembered barcode finds its food, survives a save and load, and goes with it', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    SharedPreferences.setMockInitialValues({});
-    await Store.instance.init();
-    final food = fit.saveFood(name: 'Spread', grams: 15);
-    fit.rememberBarcode('036000291452', food.id);
-    expect(fit.foodForBarcode('0036000291452')?.id, food.id);
-    final saved = jsonDecode(jsonEncode(fit.nutritionJson())) as Map<String, dynamic>;
-    fit.loadNutrition(saved);
-    expect(fit.foodForBarcode('036000291452')?.name, 'Spread');
-    fit.deleteFood(food.id);
-    expect(fit.foodForBarcode('036000291452'), isNull);
+  test('turns an Open Food Facts answer into a food, minerals in mg', () {
+    final pick = foodFromOpenFoodFacts({
+      'product': {
+        'product_name': 'Spread',
+        'brands': 'Acme,Other',
+        'serving_size': '15 g',
+        'serving_quantity': '15',
+        'nutriments': {'energy-kcal_100g': 539, 'proteins_100g': 6.3, 'sodium_100g': 0.04},
+      }
+    })!;
+    expect(pick.food.name, 'Spread, Acme');
+    expect(pick.food.grams, 15);
+    expect(pick.food.kcal, 539);
+    expect(pick.food.sodium, closeTo(40, 0.001));
+    expect(foodFromOpenFoodFacts({'status': 0}), isNull);
   });
 }

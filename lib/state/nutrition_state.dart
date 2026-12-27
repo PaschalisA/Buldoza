@@ -16,8 +16,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
   bool showArchivedRecipes = false;
   final List<Batch> batches = [];
   final List<String> favoriteFoods = [];
-  /// Barcode number to the id of the food saved for it.
-  final Map<String, String> barcodes = {};
   final List<MealPlan> mealPlans = [];
   final Map<int, String> mealWeek = {};
   final List<MealSlot> mealSlots = [...kDefaultMeals];
@@ -809,19 +807,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return FoodLibrary.byId(id)?.item(appLanguage);
   }
 
-  /// UPC-A is EAN-13 with a leading zero, so both are filed the same way.
-  static String _barcodeKey(String code) => code.padLeft(13, '0');
-
-  FoodItem? foodForBarcode(String code) {
-    final id = barcodes[_barcodeKey(code)];
-    return id == null ? null : foodById(id);
-  }
-
-  void rememberBarcode(String code, String id) {
-    barcodes[_barcodeKey(code)] = id;
-    _persist();
-  }
-
   bool isFavoriteFood(String id) => favoriteFoods.contains(id);
 
   void toggleFavoriteFood(String id) {
@@ -1521,7 +1506,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     shakeFoods.remove(id);
     favoriteFoods.remove(id);
     archivedFoods.remove(id);
-    barcodes.removeWhere((_, v) => v == id);
     final gone = foods.removeAt(i);
     if (gone.photo.isNotEmpty && !isAssetPhoto(gone.photo)) MediaStore.delete(gone.photo);
     _persist();
@@ -2335,7 +2319,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
         if (archivedPlans.isNotEmpty) 'planArch': archivedPlans.toList(),
         if (archivedSupps.isNotEmpty) 'suppArch': archivedSupps.toList(),
         if (favoriteFoods.isNotEmpty) 'fav': favoriteFoods,
-        if (barcodes.isNotEmpty) 'codes': barcodes,
         if (batches.isNotEmpty) 'batches': batches.map((b) => b.toJson()).toList(),
         'meals': mealSlots.map((m) => m.toJson()).toList(),
         if (mealPlans.isNotEmpty) 'plans': mealPlans.map((p) => p.toJson()).toList(),
@@ -2441,13 +2424,6 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     favoriteFoods
       ..clear()
       ..addAll({...((j?['fav'] as List?) ?? const []).whereType<String>()});
-    barcodes.clear();
-    final codes = j?['codes'];
-    if (codes is Map) {
-      codes.forEach((k, v) {
-        if (k is String && v is String) barcodes[k] = v;
-      });
-    }
     final slots = list('meals').map(MealSlot.fromJson).nonNulls.toList();
     final ids = <String>{};
     mealSlots
