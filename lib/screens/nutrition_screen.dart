@@ -36,8 +36,6 @@ import '../widgets/when_row.dart';
 import '../services/file_share.dart';
 import '../services/health_steps.dart';
 import '../services/community_apps.dart';
-import '../services/food_scan.dart';
-import '../widgets/barcode_entry.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 
