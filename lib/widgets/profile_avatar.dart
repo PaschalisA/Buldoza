@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
@@ -10,7 +11,7 @@ const kDefaultBanner = AssetImage('assets/img/banner_default.jpg');
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key, this.size = 52, this.hat = false, this.hatGone = 0});
 
-  static const defaultPhoto = AssetImage('assets/img/profile_default.jpg');
+  static const placeholderKey = ValueKey('avatar-placeholder');
 
   final double size;
   final bool hat;
@@ -31,11 +32,9 @@ class ProfileAvatar extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(color: gc.border),
       ),
-      child: Image(
-        image: bytes != null ? MemoryImage(bytes) : defaultPhoto,
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-      ),
+      child: bytes != null
+          ? Image(image: MemoryImage(bytes), fit: BoxFit.cover, gaplessPlayback: true)
+          : Icon(PhosphorIconsRegular.user, key: placeholderKey, size: size * 0.5, color: gc.textTertiary),
     );
     if (!hat || !fit.festive || hatGone >= 1) return photo;
     final r = size / 2;

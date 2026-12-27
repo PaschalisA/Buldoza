@@ -28,10 +28,7 @@ final photo = find.byWidgetPredicate(
   description: 'la foto de perfil',
 );
 
-final defaultPhoto = find.byWidgetPredicate(
-  (w) => w is Image && w.image == ProfileAvatar.defaultPhoto,
-  description: 'la foto por defecto',
-);
+final defaultPhoto = find.byKey(ProfileAvatar.placeholderKey);
 
 void main() {
 
