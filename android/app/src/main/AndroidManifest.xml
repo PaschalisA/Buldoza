@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
     <uses-permission android:name="android.permission.NFC"/>
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
@@ -503,7 +504,6 @@
             android:value="2" />
     </application>
     <queries>
-        <package android:name="de.gymmane.scanner"/>
         <package android:name="com.instagram.android"/>
         <package android:name="me.kavishdevar.librepods"/>
         <intent>

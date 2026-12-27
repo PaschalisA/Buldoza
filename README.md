@@ -1,7 +1,9 @@
 # Buldoza
 
 Based on GymMane by InlitX. Modified in December 2026: new name, colours and icon, extra
-calisthenics programmes and ladders, and a coach check-in. Code is GPL-3.0 with the additional
+calisthenics programmes and ladders, a coach check-in and a built-in barcode scanner
+that looks products up on Open Food Facts (the app therefore uses the internet; the
+original README below describes GymMane, which does not). Code is GPL-3.0 with the additional
 term in ADDITIONAL_TERMS.md; see CREDITS.md for artwork licences.
 
 The original README follows.

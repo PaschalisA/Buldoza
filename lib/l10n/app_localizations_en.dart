@@ -1879,7 +1879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeKicker => 'WELCOME TO';
 
   @override
-  String get welcomeBlurb => 'Everything stays on your phone. No account, no internet, nothing to pay.';
+  String get welcomeBlurb => 'Your log stays on your phone. No account, nothing to pay.';
 
   @override
   String get welcomeStart => 'GET STARTED';
@@ -3428,7 +3428,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'It only reads your step count. It never reads anything else or writes to Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone. Buldoza never connects to the internet.';
+  String get stepsInfoLocal => 'Your steps stay on your phone and are never sent anywhere.';
 
   @override
   String get stepsInfoOff => 'Turn it off anytime in Settings or in Health Connect.';
@@ -5007,11 +5007,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'A simple way to log meals, water, protein and supplements right next to your workouts. Buldoza is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.';
 
   @override
-  String get nutritionAboutScanTitle => 'No scanning, ever';
+  String get nutritionAboutScanTitle => 'Barcode scanning';
 
   @override
   String get nutritionAboutScan =>
-      'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.';
+      'Scanning a barcode sends only its number to Open Food Facts, a free public food database, and only when you scan. Your food log and training stay on your phone.';
 
   @override
   String get nutritionAboutLocalTitle => 'Everything on your phone';
