@@ -72,6 +72,7 @@ object HealthBridge {
         "sleep" to "android.permission.health.READ_SLEEP",
         "distance" to "android.permission.health.READ_DISTANCE",
         "workouts" to "android.permission.health.READ_EXERCISE",
+        "workoutDistance" to "android.permission.health.READ_DISTANCE",
         "floors" to "android.permission.health.READ_FLOORS_CLIMBED",
         "elevation" to "android.permission.health.READ_ELEVATION_GAINED",
         "activeKcal" to "android.permission.health.READ_ACTIVE_CALORIES_BURNED",
@@ -149,6 +150,13 @@ object HealthBridge {
         ExerciseSessionType.EXERCISE_SESSION_TYPE_SURFING to "surfing",
         ExerciseSessionType.EXERCISE_SESSION_TYPE_DANCING to "dance",
         ExerciseSessionType.EXERCISE_SESSION_TYPE_GOLF to "golf",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_STRENGTH_TRAINING to "hc-strength",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_WEIGHTLIFTING to "hc-strength",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_CALISTHENICS to "hc-calisthenics",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING to "hc-hiit",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_YOGA to "hc-yoga",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_PILATES to "hc-pilates",
+        ExerciseSessionType.EXERCISE_SESSION_TYPE_STRETCHING to "hc-stretching",
     )
 
     private val sessionTypes = mapOf(
@@ -507,6 +515,7 @@ object HealthBridge {
                     )
                 }
             }
+            "workoutDistance" -> reader.total(DistanceRecord.DISTANCE_TOTAL) { it.inMeters }
             "weight" -> reader.records(WeightRecord::class.java) {
                 listOf(it.time.toEpochMilli().toDouble(), it.weight.inGrams / 1000.0)
             }
@@ -546,6 +555,35 @@ object HealthBridge {
                                     val v: T = g.get(type) ?: return@mapNotNull null
                                     listOf(g.startTime.atZone(zone).toInstant().toEpochMilli().toDouble(), value(v))
                                 },
+                            )
+                        }
+
+                        override fun onError(error: HealthConnectException) {
+                            result.success(null)
+                        }
+                    },
+                )
+            } catch (e: Exception) {
+                result.success(null)
+            }
+        }
+
+        fun <T> total(type: AggregationType<T>, value: (T) -> Double) {
+            val filter = TimeInstantRangeFilter.Builder()
+                .setStartTime(Instant.ofEpochMilli(from))
+                .setEndTime(Instant.ofEpochMilli(to))
+                .build()
+            val request = AggregateRecordsRequest.Builder<T>(filter).addAggregationType(type).build()
+            try {
+                manager.aggregate(
+                    request,
+                    activity.mainExecutor,
+                    object : OutcomeReceiver<AggregateRecordsResponse<T>, HealthConnectException> {
+                        override fun onResult(response: AggregateRecordsResponse<T>) {
+                            val v: T? = response.get(type)
+                            result.success(
+                                if (v == null) emptyList<List<Double>>()
+                                else listOf(listOf(from.toDouble(), value(v))),
                             )
                         }
 

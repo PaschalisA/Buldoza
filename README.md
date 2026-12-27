@@ -144,6 +144,7 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 - **CSV** export and a full **ZIP backup**
 - Import from **Hevy**, **Strong**, **Lyfta**, **Liftosaur**, **JEFIT**, **StrongLifts**, **FitNotes** or **openGym**
 - **Health Connect** in and out, and workouts to **Strava** as a `.fit` file
+- **Garmin and Amazfit watches** through Health Connect (workouts including strength, heart rate, sleep and more), plus `.fit` / `.gpx` file import
 - No account, no ads, no analytics, no **internet permission**
 - **22 languages**, light and dark, kg or lb
 - Delete everything in one tap

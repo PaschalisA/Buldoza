@@ -47,7 +47,49 @@ mixin HealthState on FitCore, LibraryState {
     'surfing',
     'dance',
     'golf',
+    'hc-strength',
+    'hc-strength',
+    'hc-calisthenics',
+    'hc-hiit',
+    'hc-yoga',
+    'hc-pilates',
+    'hc-stretching',
   ];
+
+  // Watch workout types with no catalogue activity. Watches report only the
+  // type and time, so these are kept out of the muscle statistics.
+  static const hcOwnActivities = {
+    'hc-strength': ('Watch strength workout', 'sport'),
+    'hc-calisthenics': ('Watch calisthenics', 'sport'),
+    'hc-hiit': ('Watch HIIT', 'sport'),
+    'hc-yoga': ('Watch yoga', 'stretch'),
+    'hc-pilates': ('Watch Pilates', 'stretch'),
+    'hc-stretching': ('Watch stretching', 'stretch'),
+  };
+
+  static const _hcDistanceActivities = {
+    'outdoor-run', 'running', 'outdoor-walk', 'outdoor-hike', 'outdoor-cycling',
+    'cycling', 'rowing', 'elliptical', 'swim', 'skiing',
+  };
+
+  bool get sessionOpen;
+
+  Exercise _hcOwnExercise(String name, String kind) {
+    final found = customExercises.where((e) => e.name == name).firstOrNull;
+    if (found != null) return found;
+    final id = addCustomExercise(name: name, primary: 'abdomen', equipment: 'Other', kind: kind);
+    return exerciseById(id)!;
+  }
+
+  bool applyWorkoutDistance(LoggedSession s, List<List<double>> rows) {
+    if (!isWatchImport(s) || rows.isEmpty || rows.first.length < 2) return false;
+    final e = s.exercises.single;
+    final set = e.sets.single;
+    final km = rows.first[1] / 1000;
+    if (set.km != null || !_hcDistanceActivities.contains(e.id) || km < 0.05 || km > 1000) return false;
+    e.sets[0] = LoggedSet(0, 0, sec: set.sec, km: double.parse(km.toStringAsFixed(3)));
+    return true;
+  }
 
   Future<bool> setHcWrite(bool on) async {
     if (on && !(await HealthMetrics.grantedKeys()).contains('writeWorkouts')) {
@@ -217,7 +259,7 @@ mixin HealthState on FitCore, LibraryState {
 
   Future<bool> setHcWorkouts(bool on) async {
     if (on && !(await HealthMetrics.grantedKeys()).contains('workouts')) {
-      await HealthMetrics.requestKeys(['workouts']);
+      await HealthMetrics.requestKeys(['workouts', 'workoutDistance']);
       if (!(await HealthMetrics.grantedKeys()).contains('workouts')) {
         notifyListeners();
         return false;
@@ -236,19 +278,26 @@ mixin HealthState on FitCore, LibraryState {
       if (r.length < 3) continue;
       final kind = r[2].round();
       if (kind < 0 || kind >= hcWorkoutKinds.length) continue;
-      final ex = exerciseById(hcWorkoutKinds[kind]);
+      final own = hcOwnActivities[hcWorkoutKinds[kind]];
       final start = DateTime.fromMillisecondsSinceEpoch(r[0].round());
       final seconds = (r[1] - r[0]) ~/ 1000;
       final end = start.add(Duration(seconds: seconds));
-      if (ex == null || seconds < 180 || seconds > 24 * 3600) continue;
+      if (seconds < 180 || seconds > 24 * 3600) continue;
+      // A workout being logged here right now is probably this same one.
+      if (own != null && sessionOpen) continue;
       final key = r[0].round() ~/ 60000;
       if (hcSeenWorkouts.contains(key)) continue;
       final overlaps = sessions.any((s) {
         final from = s.day.isAfter(start) ? s.day : start;
         final to = s.date.isBefore(end) ? s.date : end;
-        return to.difference(from).inSeconds > seconds ~/ 2;
+        // A watch is often left running through warm-up and cool-down, so for
+        // gym work the shorter of the two recordings decides.
+        final span = own != null && s.durationSec < seconds ? s.durationSec : seconds;
+        return to.difference(from).inSeconds > span ~/ 2;
       });
       if (overlaps) continue;
+      final ex = own != null ? _hcOwnExercise(own.$1, own.$2) : exerciseById(hcWorkoutKinds[kind]);
+      if (ex == null) continue;
       hcSeenWorkouts.add(key);
       sessions.add(LoggedSession(end, seconds, [
         LoggedExercise(ex.id, ex.name, ex.primary, [LoggedSet(0, 0, sec: seconds)]),
@@ -314,6 +363,18 @@ mixin HealthState on FitCore, LibraryState {
     if (hcWorkouts && keys.contains('workouts')) {
       final rows = await HealthMetrics.readKey('workouts', now.subtract(const Duration(days: 30)), now);
       if (rows != null && importWatchWorkouts(rows) > 0) dirty = true;
+    }
+    if (hcWorkouts && keys.contains('workoutDistance')) {
+      final since = now.subtract(const Duration(days: 30));
+      final open = sessions.where((s) =>
+          s.date.isAfter(since) &&
+          isWatchImport(s) &&
+          s.exercises.single.sets.single.km == null &&
+          _hcDistanceActivities.contains(s.exercises.single.id));
+      for (final s in open.toList()) {
+        final rows = await HealthMetrics.readKey('workoutDistance', s.day, s.date);
+        if (rows != null && applyWorkoutDistance(s, rows)) dirty = true;
+      }
     }
     if (hcHeart && keys.contains('workoutHr')) {
       final since = now.subtract(const Duration(days: 2));

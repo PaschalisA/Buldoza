@@ -6376,7 +6376,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthLinkWorkoutsHint =>
-      'Runs, rides, swims and sports from the last 30 days. Never doubles one you logged here.';
+      'Garmin, Amazfit and other watches: strength, calisthenics, HIIT, yoga, runs, rides and sports from the last 30 days. Turn on Health Connect in your watch’s phone app first. Never doubles one you logged here.';
 
   @override
   String get healthLinkWeight => 'Weigh-ins from other apps';
@@ -9521,7 +9521,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importRoute => 'Import a route';
 
   @override
-  String get importRouteHint => 'GPX or FIT · Strava, Garmin, Komoot';
+  String get importRouteHint => 'GPX or FIT · Strava, Garmin, Zepp, Komoot';
 
   @override
   String get routeNoneFound => 'No route in that file';

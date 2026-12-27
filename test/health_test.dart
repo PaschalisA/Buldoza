@@ -190,6 +190,26 @@ void main() {
       expect(fit.importWatchWorkouts(rows), 0, reason: 'uno que borraste no vuelve');
     });
 
+    test('watch strength workouts and distance are imported', () {
+      double at(int day, int hour) => DateTime(2026, 10, day, hour).millisecondsSinceEpoch.toDouble();
+      final strength = HealthState.hcWorkoutKinds.indexOf('hc-strength').toDouble();
+      final run = HealthState.hcWorkoutKinds.indexOf('outdoor-run').toDouble();
+      // Logged here for 40 min inside a 90 min watch recording: not doubled.
+      fit.sessions.add(LoggedSession(DateTime(2026, 10, 12, 19), 2400, const []));
+      expect(fit.importWatchWorkouts([[at(12, 18), at(12, 18) + 90 * 60000, strength]]), 0);
+      expect(fit.importWatchWorkouts([[at(10, 8), at(10, 9), strength], [at(11, 8), at(11, 9), run]]), 2);
+      expect(fit.importWatchWorkouts([[at(13, 8), at(13, 9), strength]]), 1);
+      expect(fit.customExercises.where((e) => e.name == 'Watch strength workout'), hasLength(1));
+      final gym = fit.sessions.firstWhere((s) => s.day == DateTime(2026, 10, 10, 8));
+      expect(fit.isWatchImport(gym), isTrue);
+      expect(fit.countsForMuscles(gym.exercises.single.id), isFalse);
+      expect(fit.applyWorkoutDistance(gym, [[0, 5000]]), isFalse);
+      final jog = fit.sessions.firstWhere((s) => s.day == DateTime(2026, 10, 11, 8));
+      expect(fit.applyWorkoutDistance(jog, [[0, 5230]]), isTrue);
+      expect(jog.exercises.single.sets.single.km, 5.23);
+      expect(fit.isWatchImport(jog), isTrue);
+    });
+
     test('el pulso del entreno sale de las muestras de su hora', () {
       final end = DateTime(2026, 10, 20, 19);
       final s = LoggedSession(end, 3600, const []);
