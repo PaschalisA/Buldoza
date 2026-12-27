@@ -1,10 +1,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="1536"
-    android:viewportHeight="1536">
-  <group android:scaleX="1.5" android:scaleY="1.5">
-    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M300,190H520C600,190 650,250 650,325C650,370 640,400 620,420C670,440 700,490 700,555C700,640 640,700 555,700H300ZM440,300V385H545V300ZM440,500V600H580V500Z"/>
-    <path android:fillColor="#FFFFFFFF" android:pathData="M215,750H770L830,850H215Z"/>
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+  <group android:pivotX="256" android:pivotY="256" android:scaleX="1.75" android:scaleY="1.75" android:translateX="256" android:translateY="256">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M91,244H103A5,5 0 0 1 108,249V263A5,5 0 0 1 103,268H91A5,5 0 0 1 86,263V249A5,5 0 0 1 91,244Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M118,180H128A10,10 0 0 1 138,190V322A10,10 0 0 1 128,332H118A10,10 0 0 1 108,322V190A10,10 0 0 1 118,180Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M156,146H172A12,12 0 0 1 184,158V354A12,12 0 0 1 172,366H156A12,12 0 0 1 144,354V158A12,12 0 0 1 156,146Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M340,146H356A12,12 0 0 1 368,158V354A12,12 0 0 1 356,366H340A12,12 0 0 1 328,354V158A12,12 0 0 1 340,146Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M384,180H394A10,10 0 0 1 404,190V322A10,10 0 0 1 394,332H384A10,10 0 0 1 374,322V190A10,10 0 0 1 384,180Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M409,244H421A5,5 0 0 1 426,249V263A5,5 0 0 1 421,268H409A5,5 0 0 1 404,263V249A5,5 0 0 1 409,244Z"/>
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M196,172H258C288,172 306,190 306,214C306,231 298,243 284,250C304,257 316,273 316,294C316,322 294,340 264,340H196ZM232,204V232H254A14,14 0 0 0 254,204ZM232,272V308H260A18,18 0 0 0 260,272Z"/>
   </group>
 </vector>
