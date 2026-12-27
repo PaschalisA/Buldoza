@@ -1879,7 +1879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeKicker => 'WELCOME TO';
 
   @override
-  String get welcomeBlurb => 'Your log stays on your phone. No account, nothing to pay.';
+  String get welcomeBlurb => 'Everything stays on your phone. No account, no internet, nothing to pay.';
 
   @override
   String get welcomeStart => 'GET STARTED';
@@ -3428,7 +3428,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'It only reads your step count. It never reads anything else or writes to Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone and are never sent anywhere.';
+  String get stepsInfoLocal => 'Your steps stay on your phone. Buldoza never connects to the internet.';
 
   @override
   String get stepsInfoOff => 'Turn it off anytime in Settings or in Health Connect.';
@@ -5011,7 +5011,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nutritionAboutScan =>
-      'Scanning a barcode sends only its number to Open Food Facts, a free public food database, and only when you scan. Your food log and training stay on your phone.';
+      'Buldoza never goes online. Scan a new product once and type in its label values; the next scan of that barcode fills them in from your phone.';
 
   @override
   String get nutritionAboutLocalTitle => 'Everything on your phone';
