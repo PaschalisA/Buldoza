@@ -117,7 +117,7 @@ class SkillsCard extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Skills and mobility', style: _title(gc)),
+              Text(kSkillsTitle, style: _title(gc)),
               const SizedBox(height: 2),
               Text(line, style: _muted(gc)),
             ]),
@@ -143,7 +143,7 @@ class SkillsScreen extends StatelessWidget {
           builder: (context, _) => ListView(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 36),
             children: [
-              ScreenHeader(title: 'Skills and mobility', onBack: () => Navigator.of(context).pop()),
+              ScreenHeader(title: kSkillsTitle, onBack: () => Navigator.of(context).pop()),
               const SizedBox(height: 18),
               const SectionLabel('Step-up targets'),
               const SizedBox(height: 8),
@@ -173,7 +173,7 @@ class SkillsScreen extends StatelessWidget {
   List<Widget> _targets(BuildContext context, GymColors gc) {
     final steps = _steps();
     if (steps.isEmpty) {
-      return [_card(Text('Add a calisthenics programme from Routines to track its steps here.', style: _muted(gc)))];
+      return [_card(Text(kSkillsNoSteps, style: _muted(gc)))];
     }
     return [
       for (final s in steps)
@@ -214,7 +214,7 @@ class SkillsScreen extends StatelessWidget {
         if (testDue(fit.testResults, DateTime.now()))
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text('Due now. Warm up, then hold each one once for as long as your form lasts.', style: _muted(gc)),
+            child: Text(kSkillsTestDue, style: _muted(gc)),
           ),
         for (final test in kSkillTests)
           () {
@@ -306,12 +306,12 @@ class SkillsScreen extends StatelessWidget {
     if (cm == null || !context.mounted) return;
     final source = await showDialog<ImageSource?>(
       context: context,
-      builder: (dialog) => SimpleDialog(title: const Text('Add a photo?'), children: [
+      builder: (dialog) => SimpleDialog(title: const Text(kSkillsAddPhoto), children: [
         SimpleDialogOption(
-            onPressed: () => Navigator.of(dialog).pop(ImageSource.camera), child: const Text('Take a photo')),
+            onPressed: () => Navigator.of(dialog).pop(ImageSource.camera), child: const Text(kSkillsCamera)),
         SimpleDialogOption(
-            onPressed: () => Navigator.of(dialog).pop(ImageSource.gallery), child: const Text('Choose from gallery')),
-        SimpleDialogOption(onPressed: () => Navigator.of(dialog).pop(), child: const Text('No photo')),
+            onPressed: () => Navigator.of(dialog).pop(ImageSource.gallery), child: const Text(kSkillsGallery)),
+        SimpleDialogOption(onPressed: () => Navigator.of(dialog).pop(), child: const Text(kSkillsNoPhoto)),
       ]),
     );
     var photo = '';
@@ -426,7 +426,7 @@ class _SorenessCardState extends State<SorenessCard> {
     return SoftCard(
       padding: const EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text('Wrists and shoulders today', style: _title(gc)),
+        Text(kSorenessTitle, style: _title(gc)),
         if (ask) ...[
           _pick(gc, 'Wrists', _wrist, (v) => _wrist = v),
           _pick(gc, 'Shoulders', _shoulder, (v) => _shoulder = v),
@@ -439,7 +439,7 @@ class _SorenessCardState extends State<SorenessCard> {
           ),
         ] else ...[
           const SizedBox(height: 6),
-          if (advice.isEmpty) Text('All good. Train as planned.', style: _muted(gc)),
+          if (advice.isEmpty) Text(kSorenessFine, style: _muted(gc)),
           for (final line in advice) Text(line, style: _muted(gc)),
           Row(children: [
             if (canPrep) LinkButton('Add wrist prep', onTap: () => fit.addExerciseToSession('wrist-prep'), size: 12.5),

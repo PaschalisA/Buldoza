@@ -2,6 +2,16 @@ import 'workout.dart';
 
 /// Step-up targets, skill tests, flexibility and soreness records.
 
+const String kSkillsTitle = 'Skills and mobility';
+const String kSkillsNoSteps = 'Add a calisthenics programme from Routines to track its steps here.';
+const String kSkillsTestDue = 'Due now. Warm up, then hold each one once for as long as your form lasts.';
+const String kSkillsAddPhoto = 'Add a photo?';
+const String kSkillsCamera = 'Take a photo';
+const String kSkillsGallery = 'Choose from gallery';
+const String kSkillsNoPhoto = 'No photo';
+const String kSorenessTitle = 'Wrists and shoulders today';
+const String kSorenessFine = 'All good. Train as planned.';
+
 class StepTarget {
   const StepTarget(this.sets, this.amount);
 
