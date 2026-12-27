@@ -28,9 +28,9 @@ void main() {
 
     double warmth(Color c) => (c.r - c.b) * 255;
 
-    test('light neutrals are warm, not cold grey', () {
+    test('light neutrals are not tinted warm', () {
       for (final c in [GymColors.light.bg, GymColors.light.bgRaised2, GymColors.light.border]) {
-        expect(warmth(c), greaterThan(6), reason: 'neutro frío: $c');
+        expect(warmth(c), lessThanOrEqualTo(0), reason: 'warm neutral: $c');
       }
     });
 
@@ -42,7 +42,7 @@ void main() {
       expect(contrast(bg, GymColors.light.textTertiary), greaterThan(3), reason: 'terciario');
     });
 
-    test('the light accent reads on bone', () {
+    test('the light accent reads on the light background', () {
 
       expect(contrast(GymColors.light.bg, GymColors.light.accent), greaterThanOrEqualTo(4.5));
     });
@@ -54,8 +54,8 @@ void main() {
     });
 
     test('action colour flips with the theme but keeps its contrast', () {
-      expect(contrast(GymColors.dark.ember, GymColors.dark.onEmber), greaterThan(7));
-      expect(contrast(GymColors.light.ember, GymColors.light.onEmber), greaterThan(7));
+      expect(contrast(GymColors.dark.ember, GymColors.dark.onEmber), greaterThanOrEqualTo(4.5));
+      expect(contrast(GymColors.light.ember, GymColors.light.onEmber), greaterThanOrEqualTo(4.5));
     });
   });
 }

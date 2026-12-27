@@ -18,7 +18,7 @@ import androidx.wear.tiles.TileService
 import com.google.common.util.concurrent.ListenableFuture
 
 class GymTileService : TileService() {
-    private val accent = 0xFFF5B301.toInt()
+    private val accent = 0xFF1F5EFF.toInt()
     private val ink = 0xFF0A0A0A.toInt()
     private val track = 0xFF262626.toInt()
     private val white = 0xFFFFFFFF.toInt()
