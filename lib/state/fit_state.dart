@@ -22,6 +22,7 @@ import '../models/day_clock.dart';
 import '../models/measure.dart';
 import '../models/note.dart';
 import '../models/nutrition.dart';
+import '../models/skills.dart';
 import '../models/place.dart';
 import '../models/profile.dart';
 import '../models/progression.dart';
@@ -58,6 +59,7 @@ part 'health_state.dart';
 part 'library_state.dart';
 part 'measures_state.dart';
 part 'moments_state.dart';
+part 'skills_state.dart';
 part 'notes_state.dart';
 part 'nutrition_state.dart';
 part 'places_state.dart';
@@ -72,7 +74,7 @@ part 'tools_state.dart';
 part 'workout_state.dart';
 
 class FitState extends FitCore
-    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState {
+    with ToolsState, LibraryState, SettingsState, NotesState, PlacesState, GymPassState, MeasuresState, MomentsState, TimelineState, StatsState, StepsState, RecoveryState, HealthState, CircuitState, NutritionState, ReportState, AwardsState, RoutinesState, WorkoutState, SkillsState {
   FitState() {
     setLoad = loadOf;
   }
@@ -215,6 +217,7 @@ class FitState extends FitCore
       loadRecovery((data['recovery'] as Map?)?.cast<String, dynamic>());
       loadHealth((data['health'] as Map?)?.cast<String, dynamic>());
       loadCircuits(data['circuits'] as List?);
+      loadSkills((data['skills'] as Map?)?.cast<String, dynamic>());
       _restoreLiveSession(data);
       restoreRecoveryLive(data['recoveryLive']);
     }
@@ -788,6 +791,7 @@ class FitState extends FitCore
         'recovery': recoveryJson(),
         if (recoveryLive case final live?) 'recoveryLive': live.toJson(),
         'health': healthJson(),
+        if (skillsJson() case final s when s.isNotEmpty) 'skills': s,
         if (circuits.isNotEmpty) 'circuits': circuitsJson(),
         if (session != null && !session!.complete) ...{
           'live': session!.toJson(),
@@ -885,6 +889,7 @@ class FitState extends FitCore
     recoveryLive = null;
     syncRecoveryNotice();
     loadHealth(null);
+    loadSkills(null);
     circuits.clear();
     healthGranted = {};
     awards.clear();
@@ -1124,6 +1129,7 @@ class FitState extends FitCore
     loadRecovery((map['recovery'] as Map?)?.cast<String, dynamic>());
     loadHealth((map['health'] as Map?)?.cast<String, dynamic>());
     loadCircuits(map['circuits'] as List?);
+    loadSkills((map['skills'] as Map?)?.cast<String, dynamic>(), restored: restoredFoods);
     _seedCalculatorsFromProfile();
     _loading = false;
     _persist();

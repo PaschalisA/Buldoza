@@ -31,6 +31,7 @@ import '../widgets/snow.dart';
 import '../widgets/year_card.dart';
 import 'progress_screen.dart';
 import 'routines_screen.dart';
+import 'skills_screen.dart';
 import 'start_sheet.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -67,6 +68,8 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 14),
             ],
             ..._homeBlocks(context, gc, routines, recommended),
+            const SizedBox(height: 14),
+            const SkillsCard(),
           ]),
       ),
       ),
@@ -114,6 +117,7 @@ class HomeScreen extends StatelessWidget {
         });
       }
     }
+    add(const SkillsCard(), (c) => FlowSlot(column: fixed ? 0 : null, child: c));
     final risen = riseAll(tiles, from: 1);
     return RiseScope(
       id: 'home',

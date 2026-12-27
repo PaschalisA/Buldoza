@@ -37,6 +37,7 @@ import 'tool_detail_screen.dart';
 import 'session_photos.dart';
 import 'share_sheet.dart';
 import 'sticker_screen.dart';
+import 'skills_screen.dart';
 
 final _clocks = ValueNotifier<Set<String>>(const {});
 int? _clocksOf;
@@ -120,6 +121,10 @@ class SessionScreen extends StatelessWidget {
         const SizedBox(height: 16),
         if (s.deload) ...[
           _deloadNote(gc),
+          const SizedBox(height: 14),
+        ],
+        if (!s.manual && SorenessCard.wanted) ...[
+          const SorenessCard(),
           const SizedBox(height: 14),
         ],
         _ExerciseStage(
@@ -329,6 +334,10 @@ class SessionScreen extends StatelessWidget {
         const SizedBox(height: 16),
         if (s.deload) ...[
           _deloadNote(gc),
+          const SizedBox(height: 12),
+        ],
+        if (!s.manual && SorenessCard.wanted) ...[
+          const SorenessCard(),
           const SizedBox(height: 12),
         ],
         for (var i = 0; i < s.exercises.length; i++) ...[

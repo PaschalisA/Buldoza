@@ -12,6 +12,10 @@ Compared with the version of GymMane that Buldoza was copied from.
 | Feature | What Buldoza adds |
 |---|---|
 | Calisthenics programmes | Press Handstand and L-sit (5 days), Front Lever, Planche and Muscle-up progressions, with skill ladders |
+| Step-up targets | A goal for each ladder step, with a button to move up once you hit it |
+| Skill tests | Max holds for L-sit, wall handstand and hollow hold, due every 4 weeks |
+| Flexibility tracker | Pike, straddle and pancake measurements with photos |
+| Wrist and shoulder check | Asked in skill workouts, with advice when something is sore |
 | Coach check-in | Every 4 workouts, picks out up to 3 stalled exercises and suggests what to change |
 | Garmin and Amazfit import | Through Health Connect, also brings in strength, calisthenics, HIIT, yoga, Pilates and stretching workouts, plus distance |
 
