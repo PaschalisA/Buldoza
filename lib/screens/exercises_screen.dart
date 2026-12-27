@@ -480,7 +480,7 @@ class _ExercisesScreenState extends State<ExercisesScreen> {
                 Expanded(
                     child: c >= row.length
                         ? const SizedBox.shrink()
-                        : fit.festive && c == 0 && (k == 1 || k == 5)
+                        : fit.snowfall && c == 0 && (k == 1 || k == 5)
                             ? SnowCap(seed: 20 + k, radius: 24, depth: 0.8, child: _row(gc, row[c], first: true, last: true))
                             : _row(gc, row[c], first: true, last: true)),
               ],

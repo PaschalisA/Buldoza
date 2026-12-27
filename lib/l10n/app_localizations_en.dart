@@ -2677,7 +2677,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get festiveSetting => 'Christmas';
 
   @override
-  String get festiveSettingHint => 'Snow, a hat and lights until 6 January';
+  String get festiveSettingHint => 'A hat and lights until 6 January';
 
   @override
   String get festiveEve => 'Christmas Eve';

@@ -387,7 +387,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
     super.dispose();
   }
 
-  bool _snowing(BuildContext context) => fit.festive && fit.showNav && MediaQuery.viewInsetsOf(context).bottom < 60;
+  bool _snowing(BuildContext context) => fit.snowfall && fit.showNav && MediaQuery.viewInsetsOf(context).bottom < 60;
 
   bool _still(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 

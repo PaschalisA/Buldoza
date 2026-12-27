@@ -372,7 +372,7 @@ class ProgressScreen extends StatelessWidget {
         ],
       ),
     );
-    return fit.festive ? SnowCap(seed: 7, child: card) : card;
+    return fit.snowfall ? SnowCap(seed: 7, child: card) : card;
   }
 
   Widget _totals(GymColors gc) {
@@ -610,7 +610,7 @@ class ProgressScreen extends StatelessWidget {
 
   Widget _timelineCard(GymColors gc) {
     final card = _timelineBody(gc);
-    return fit.festive ? SnowCap(seed: 13, from: 0.55, depth: 0.85, child: card) : card;
+    return fit.snowfall ? SnowCap(seed: 13, from: 0.55, depth: 0.85, child: card) : card;
   }
 
   Widget _timelineBody(GymColors gc) {

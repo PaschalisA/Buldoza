@@ -15,7 +15,7 @@ void celebrate(BuildContext context, {required List<Color> colors}) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
   late final OverlayEntry entry;
-  final snow = fit.festive;
+  final snow = fit.snowfall;
   entry = OverlayEntry(
     builder: (_) => IgnorePointer(
       child: snow

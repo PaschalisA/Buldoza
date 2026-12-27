@@ -565,6 +565,9 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   bool get festive => festiveOn && festiveSeasonOf(seasonNow()) != null;
 
+  /// Buldoza has no snow. The rest of the seasonal theme stays.
+  bool get snowfall => false;
+
   static const textSizes = ['small', 'normal', 'large'];
 
   double get textFactor => switch (textSize) {
