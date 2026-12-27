@@ -1,13 +1,39 @@
 # Buldoza
 
-Based on GymMane by InlitX. Modified in December 2026: extra
-calisthenics programmes and ladders and a coach check-in. The app has no internet
-permission. Barcode scanning uses the separate GymMane Scanner app, which goes online
-itself and shares the food back (the original README below describes GymMane). Code is
-GPL-3.0 with the additional term in ADDITIONAL_TERMS.md; see CREDITS.md for artwork
-licences.
+Based on GymMane by InlitX. Modified in December 2026. Download the latest `Buldoza.apk`
+from [Releases](https://github.com/PaschalisA/Buldoza/releases/latest).
 
-The original README follows.
+## Differences from GymMane
+
+Compared with the version of GymMane that Buldoza was copied from.
+
+### Added features
+
+| Feature | What Buldoza adds |
+|---|---|
+| Calisthenics programmes | Press Handstand and L-sit (5 days), Front Lever, Planche and Muscle-up progressions, with skill ladders |
+| Coach check-in | Every 4 workouts, picks out up to 3 stalled exercises and suggests what to change |
+| Garmin and Amazfit import | Through Health Connect, also brings in strength, calisthenics, HIIT, yoga, Pilates and stretching workouts, plus distance |
+
+### Appearance
+
+- Named Buldoza, with its own loaded-bar logo
+- Blue, red, white and black colour scheme
+- No snow effect
+- A plain icon in place of the default profile photo
+
+### Separate app
+
+- Its own app ID and signing key, so it installs beside GymMane. The two don't share data automatically.
+- Updates come from this repository. New GymMane features arrive only if they are merged in.
+
+### Unchanged
+
+- Barcode scanning uses the separate GymMane Scanner app, which goes online and shares the food back.
+- Buldoza itself has no internet permission.
+- The code is GPL-3.0 with the additional term in ADDITIONAL_TERMS.md. See CREDITS.md for artwork licences.
+
+The original GymMane README follows.
 
 ---
 
